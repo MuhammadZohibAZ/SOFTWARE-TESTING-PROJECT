@@ -81,7 +81,7 @@ npm run docker:run          # same, but results are mounted back to your machine
 ## 6. Jenkins (fully automatic, all from the terminal)
 
 ```bash
-export REPO_URL="https://github.com/<you>/adactin-playwright-framework.git"
+export REPO_URL="https://github.com/MuhammadZohibAZ/SOFTWARE-TESTING-PROJECT.git"
 npm run jenkins:up            # Jenkins + plugins + Allure + admin user + pipeline job (Configuration as Code)
 npm run jenkins:build         # triggers the pipeline and streams the console
 npm run jenkins:screenshots   # saves the Jenkins screenshots to docs/jenkins-screenshots/

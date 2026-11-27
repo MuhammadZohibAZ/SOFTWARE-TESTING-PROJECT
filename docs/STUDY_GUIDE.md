@@ -452,7 +452,7 @@ git push -u origin main
 
 ### 10.4 Start Jenkins (configured automatically, no browser clicks)
 ```bash
-export REPO_URL="https://github.com/<you>/adactin-playwright-framework.git"
+export REPO_URL="https://github.com/MuhammadZohibAZ/SOFTWARE-TESTING-PROJECT.git"
 npm run jenkins:up
 ```
 Our `ci/jenkins` image is **Jenkins Configuration as Code (JCasC)**. Be ready to explain it:

@@ -86,7 +86,7 @@ gh repo create adactin-playwright-framework --public --source=. --remote=origin 
 
 ## Step 5: Start Jenkins, fully configured (5–10 min the first time)
 ```bash
-export REPO_URL="https://github.com/$(gh api user -q .login)/adactin-playwright-framework.git"
+export REPO_URL="https://github.com/MuhammadZohibAZ/SOFTWARE-TESTING-PROJECT.git"
 echo $REPO_URL
 
 npm run jenkins:up
