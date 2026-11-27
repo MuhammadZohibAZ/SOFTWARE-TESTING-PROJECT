@@ -1,0 +1,11 @@
+{
+  "menus": [
+    { "menu": "Booked Itinerary", "urlPart": "BookedItinerary.php" },
+    { "menu": "Change Password", "urlPart": "ChangePassword.php" },
+    { "menu": "Search Hotel", "urlPart": "SearchHotel.php" }
+  ],
+  "protectedPage": "/SearchHotel.php",
+  "loginPageTitle": "Adactin.com - Hotel Reservation System",
+  "logoutMessage": "You have successfully logged out",
+  "cancelConfirmMessage": "Are you sure want to Cancel Selected?"
+}

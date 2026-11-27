@@ -1,0 +1,27 @@
+{
+  "validUsers": [
+    {
+      "id": "TC_UI_01",
+      "username": "haristester01",
+      "password": "haristester01",
+      "expectedTitle": "Adactin.com - Search Hotel",
+      "expectedMsg": "Welcome to Adactin Group of Hotels"
+    }
+  ],
+  "invalidUsers": [
+    {
+      "id": "TC_UI_02",
+      "scenario": "expired / unregistered user",
+      "username": "RandomGuy9571",
+      "password": "Random9571",
+      "expectedError": "Invalid Login details or Your Password might have expired."
+    },
+    {
+      "id": "TC_UI_03",
+      "scenario": "valid username with wrong password",
+      "username": "haristester01",
+      "password": "WrongPass@123",
+      "expectedError": "Invalid Login details or Your Password might have expired."
+    }
+  ]
+}

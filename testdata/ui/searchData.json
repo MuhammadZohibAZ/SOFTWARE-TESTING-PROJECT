@@ -1,0 +1,23 @@
+{
+  "validSearch": {
+    "location": "Sydney",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "numberOfRooms": "1",
+    "checkInDate": "15/01/2027",
+    "checkOutDate": "17/01/2027",
+    "adultsPerRoom": "2",
+    "childrenPerRoom": "0",
+    "expectedNoOfDays": "2 Days"
+  },
+  "missingLocation": {
+    "expectedError": "Please Select a Location"
+  },
+  "invalidDates": {
+    "location": "Melbourne",
+    "checkInDate": "20/01/2027",
+    "checkOutDate": "18/01/2027",
+    "expectedCheckInError": "Check-In Date shall be before than Check-Out Date",
+    "expectedCheckOutError": "Check-Out Date shall be after than Check-In Date"
+  }
+}

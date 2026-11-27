@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Framework Architecture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: #fff; color: #1f2933; }
+  #canvas { width: 1400px; padding: 28px 32px 32px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #52606d; font-size: 14px; margin-bottom: 22px; }
+  .row { display: flex; gap: 14px; align-items: stretch; }
+  .layer { border: 2px solid; border-radius: 10px; padding: 10px 14px 12px; margin-bottom: 0; }
+  .layer h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .b { background: #fff; border: 1px solid #cbd2d9; border-radius: 6px; padding: 6px 10px; font-size: 13px; line-height: 1.3; }
+  .b small { display: block; color: #616e7c; font-size: 11px; }
+  .arrow { text-align: center; font-size: 13px; color: #52606d; height: 30px; line-height: 30px; }
+  .arrow b { font-size: 18px; color: #3e4c59; }
+  .ci    { border-color: #7b61ff; background: #f3f0ff; } .ci h2 { color: #5a3fd6; }
+  .run   { border-color: #2d9cdb; background: #eaf6fd; } .run h2 { color: #1b74a8; }
+  .tests { border-color: #27ae60; background: #eafaf1; } .tests h2 { color: #1e8449; }
+  .core  { border-color: #f2994a; background: #fef5ec; } .core h2 { color: #b9651c; }
+  .data  { border-color: #e0b100; background: #fffbe6; } .data h2 { color: #9a7a00; }
+  .util  { border-color: #9aa5b1; background: #f5f7fa; } .util h2 { color: #3e4c59; }
+  .sut   { border-color: #eb5757; background: #fdeeee; } .sut h2 { color: #b83232; }
+  .rep   { border-color: #00a3a3; background: #e6f7f7; } .rep h2 { color: #007a7a; }
+  .flex1 { flex: 1; } .flex2 { flex: 2; }
+</style>
+</head>
+<body>
+<div id="canvas">
+  <h1>Playwright (JS) Automation Framework — Architecture</h1>
+  <div class="sub">Adactin Hotel App (UI) + Restful-Booker (API) · POM · Data-driven JSON · Hooks/Fixtures · Allure · Docker · Jenkins</div>
+
+  <div class="layer ci">
+    <h2>1 · CI/CD layer — Jenkins + Docker</h2>
+    <div class="boxes">
+      <div class="b">GitHub repo<small>push / webhook / pollSCM / nightly cron</small></div>
+      <div class="b">Jenkinsfile (declarative)<small>Checkout → Build image → Run tests → Publish</small></div>
+      <div class="b">Dockerfile<small>mcr.microsoft.com/playwright:v1.65.1-noble · npm ci</small></div>
+      <div class="b">docker run → docker cp<small>results copied out of container</small></div>
+    </div>
+  </div>
+  <div class="arrow"><b>↓</b> &nbsp;npx playwright test &nbsp;<b>↓</b></div>
+
+  <div class="layer run">
+    <h2>2 · Runner &amp; configuration</h2>
+    <div class="boxes">
+      <div class="b">playwright.config.js<small>projects: <b>ui</b> (Chromium) · <b>api</b> (no browser) · timeouts · retries · reporters</small></div>
+      <div class="b">config/env.config.js<small>BASE_URL, API_BASE_URL, HEADLESS, WORKERS (env-overridable)</small></div>
+      <div class="b">hooks/global-setup.js<small>clean dirs · Allure categories · run-start log</small></div>
+      <div class="b">hooks/global-teardown.js<small>run-end log · report hints</small></div>
+    </div>
+  </div>
+  <div class="arrow"><b>↓</b></div>
+
+  <div class="row">
+    <div class="layer tests flex2">
+      <h2>3 · Test suites (20 test cases)</h2>
+      <div class="boxes">
+        <div class="b">tests/ui/01_login.spec.js<small>TC_UI_01–03 (data-driven)</small></div>
+        <div class="b">tests/ui/02_navigation.spec.js<small>TC_UI_04–05 (menu, alert)</small></div>
+        <div class="b">tests/ui/03_searchHotel.spec.js<small>TC_UI_06–08</small></div>
+        <div class="b">tests/ui/04_bookHotel.spec.js<small>TC_UI_09–11 (E2E)</small></div>
+        <div class="b">tests/ui/05_session.spec.js<small>TC_UI_12–13 (manual browser hooks)</small></div>
+        <div class="b">tests/api/01_bookingApi.spec.js<small>TC_API_01–07 (CRUD, schema)</small></div>
+      </div>
+    </div>
+    <div class="layer tests flex1">
+      <h2>Hooks / fixtures</h2>
+      <div class="boxes">
+        <div class="b">fixtures/baseTest.js<small>page-object fixtures · logger · loggedIn · bookingApi</small></div>
+        <div class="b">auto fixture = beforeEach/afterEach<small>log start/end · attach log</small></div>
+        <div class="b">page fixture<small>screenshot on failure</small></div>
+        <div class="b">beforeAll / afterAll in specs<small>browser context · API context · cleanup</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><b>↓</b> &nbsp;tests call methods — never raw locators or raw HTTP &nbsp;<b>↓</b></div>
+
+  <div class="row">
+    <div class="layer core flex2">
+      <h2>4 · Page Object Model / API client</h2>
+      <div class="boxes">
+        <div class="b"><b>BasePage</b><small>navigate · click · type · select · waits · screenshot · alerts · menu · logout</small></div>
+        <div class="b">LoginPage</div>
+        <div class="b">SearchHotelPage</div>
+        <div class="b">SelectHotelPage</div>
+        <div class="b">BookHotelPage</div>
+        <div class="b">BookingConfirmationPage</div>
+        <div class="b">BookedItineraryPage</div>
+        <div class="b">LogoutPage</div>
+        <div class="b"><b>api/BookingApi.js</b><small>auth · get · post · put · patch · delete → {status, headers, body, duration}</small></div>
+      </div>
+    </div>
+    <div class="layer data flex1">
+      <h2>5 · Test data (JSON)</h2>
+      <div class="boxes">
+        <div class="b">testdata/ui/*.json<small>login · search · booking · navigation</small></div>
+        <div class="b">testdata/api/apiData.json<small>endpoints · payloads · expected status · max time</small></div>
+        <div class="b">testdata/schemas/*.json<small>JSON schemas for responses</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><b>↓</b></div>
+
+  <div class="row">
+    <div class="layer util flex2">
+      <h2>6 · Utilities layer</h2>
+      <div class="boxes">
+        <div class="b">logger.js<small>console + logs/execution.log + Allure attachment</small></div>
+        <div class="b">screenshotUtils.js<small>takeScreenshot · captureOnFailure</small></div>
+        <div class="b">waitUtils.js<small>explicit waits (visible, url, load, text, value)</small></div>
+        <div class="b">alertUtils.js<small>accept / dismiss dialogs · popup windows</small></div>
+        <div class="b">schemaValidator.js<small>AJV JSON-schema check</small></div>
+        <div class="b">dataReader.js<small>read JSON files</small></div>
+      </div>
+    </div>
+    <div class="layer sut flex1">
+      <h2>7 · Systems under test</h2>
+      <div class="boxes">
+        <div class="b">adactinhotelapp.com<small>UI via Chromium</small></div>
+        <div class="b">restful-booker.herokuapp.com<small>REST via APIRequestContext</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><b>↓</b> &nbsp;results &nbsp;<b>↓</b></div>
+
+  <div class="layer rep">
+    <h2>8 · Reporting &amp; artifacts</h2>
+    <div class="boxes">
+      <div class="b">allure-results/ → Allure report<small>summary · pass/fail · steps · screenshots · execution time · logs · env · categories</small></div>
+      <div class="b">playwright-report/<small>built-in HTML report (backup)</small></div>
+      <div class="b">screenshots/ · logs/ · test-results/<small>trace.zip · video on failure — archived by Jenkins</small></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

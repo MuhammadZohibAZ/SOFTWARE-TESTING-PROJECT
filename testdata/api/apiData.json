@@ -1,0 +1,40 @@
+{
+  "endpoints": {
+    "auth": "/auth",
+    "booking": "/booking",
+    "ping": "/ping"
+  },
+  "maxResponseTimeMs": 5000,
+  "expectedContentType": "application/json",
+  "auth": {
+    "valid": { "username": "admin", "password": "password123" },
+    "invalid": { "username": "admin", "password": "wrongPassword" },
+    "invalidReason": "Bad credentials"
+  },
+  "createBooking": {
+    "firstname": "Muhammad",
+    "lastname": "Zohib",
+    "totalprice": 250,
+    "depositpaid": true,
+    "bookingdates": { "checkin": "2027-01-15", "checkout": "2027-01-17" },
+    "additionalneeds": "Breakfast"
+  },
+  "updateBooking": {
+    "firstname": "Muhammad",
+    "lastname": "Zohib-Updated",
+    "totalprice": 400,
+    "depositpaid": false,
+    "bookingdates": { "checkin": "2027-02-01", "checkout": "2027-02-05" },
+    "additionalneeds": "Late checkout"
+  },
+  "patchBooking": {
+    "totalprice": 999,
+    "additionalneeds": "Airport pickup"
+  },
+  "expectedStatus": {
+    "ok": 200,
+    "deleted": 201,
+    "notFound": 404,
+    "forbidden": 403
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "adactin-playwright-framework",
+  "version": "1.0.0",
+  "description": "UI + API automation framework for Adactin Hotel App and Restful-Booker API using Playwright (JavaScript), POM, data-driven JSON, Allure reporting, Docker and Jenkins",
+  "author": "Muhammad Zohib (23K-0602)",
+  "license": "ISC",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --project=ui",
+    "test:api": "npx playwright test --project=api",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:headed": "npx playwright test --project=ui --headed",
+    "test:debug": "npx playwright test --project=ui --debug",
+    "report:html": "npx playwright show-report",
+    "allure:generate": "npx allure generate allure-results",
+    "allure:open": "npx allure open allure-report",
+    "allure:serve": "npx allure serve allure-results",
+    "clean": "rm -rf allure-results allure-report test-results playwright-report screenshots logs",
+    "docker:build": "docker build -t adactin-playwright .",
+    "docker:run": "docker run --rm --ipc=host -v \"$(pwd)/allure-results:/app/allure-results\" -v \"$(pwd)/screenshots:/app/screenshots\" -v \"$(pwd)/logs:/app/logs\" adactin-playwright",
+    "jenkins:up": "docker compose -f ci/jenkins/docker-compose.yml up -d --build",
+    "jenkins:build": "bash scripts/jenkins-build.sh",
+    "jenkins:screenshots": "node scripts/jenkins-screenshots.mjs",
+    "jenkins:logs": "docker logs -f jenkins",
+    "jenkins:down": "docker compose -f ci/jenkins/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "ajv": "8.20.0",
+    "allure": "3.22.1",
+    "allure-js-commons": "3.15.0",
+    "allure-playwright": "3.15.0"
+  }
+}

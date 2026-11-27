@@ -1,0 +1,43 @@
+# =====================================================================
+# Jenkins Configuration as Code (JCasC)
+# Creates the admin user and the pipeline job automatically.
+# Values come from environment variables set in docker-compose.yml.
+# =====================================================================
+jenkins:
+  systemMessage: "Adactin Playwright Automation - CI server (configured as code)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
+# The pipeline job: pulls the Jenkinsfile from your GitHub repository
+jobs:
+  - script: >
+      pipelineJob('adactin-playwright') {
+        description('Playwright UI + API tests for Adactin Hotel App / Restful-Booker, run in Docker')
+        parameters {
+          choiceParam('SUITE', ['all', 'ui', 'api', 'smoke'], 'Which tests to run')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${REPO_URL}') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }

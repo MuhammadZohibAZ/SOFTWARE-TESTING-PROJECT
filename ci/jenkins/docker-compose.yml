@@ -1,0 +1,27 @@
+# =====================================================================
+# Local Jenkins (fully automatic - no setup wizard)
+#
+#   export REPO_URL=https://github.com/<you>/adactin-playwright-framework.git
+#   docker compose -f ci/jenkins/docker-compose.yml up -d --build
+#
+# Login: http://localhost:8080   user: admin   password: admin123
+# =====================================================================
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    user: root                     # simplest way to use the mounted docker.sock locally
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      - REPO_URL=${REPO_URL:?Set REPO_URL to your GitHub repo URL first}
+      - JENKINS_ADMIN_ID=${JENKINS_ADMIN_ID:-admin}
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD:-admin123}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

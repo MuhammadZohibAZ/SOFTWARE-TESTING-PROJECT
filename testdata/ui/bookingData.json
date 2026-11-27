@@ -1,0 +1,27 @@
+{
+  "guest": {
+    "firstName": "Muhammad",
+    "lastName": "Zohib",
+    "address": "FAST NUCES, Shah Latif Town, Karachi, Pakistan"
+  },
+  "validCard": {
+    "cardNumber": "4111111111111111",
+    "cardType": "VISA",
+    "expiryMonth": "12",
+    "expiryYear": "2030",
+    "cvv": "123"
+  },
+  "invalidCard": {
+    "cardNumber": "1234",
+    "cardType": "MAST",
+    "expiryMonth": "6",
+    "expiryYear": "2029",
+    "cvv": "456",
+    "expectedError": "Please Enter your 16 Digit Credit Card Number"
+  },
+  "missingGuestErrors": {
+    "firstName": "Please Enter your First Name",
+    "lastName": "Please Enter you Last Name",
+    "address": "Please Enter your Address"
+  }
+}
