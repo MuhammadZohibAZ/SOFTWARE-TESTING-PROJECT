@@ -17,6 +17,7 @@ UI and API test automation framework built with **Playwright + JavaScript**:
 > Study guide / viva prep: [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md)
 > Architecture diagram: [docs/architecture.png](docs/architecture.png)
 > **Do-everything-from-terminal guide:** [docs/TERMINAL_STEPS.md](docs/TERMINAL_STEPS.md)
+> **Viva code map (where is X? how do I change Y?):** [docs/VIVA_CODE_MAP.md](docs/VIVA_CODE_MAP.md)
 
 ---
 
