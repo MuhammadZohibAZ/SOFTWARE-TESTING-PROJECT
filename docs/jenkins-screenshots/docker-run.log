@@ -1,32 +1,32 @@
-[2026-11-27T11:21:43.517Z] [GLOBAL] ===== Test run started | UI: https://adactinhotelapp.com/ | API: https://restful-booker.herokuapp.com | CI: true =====
+[2026-11-28T04:40:48.278Z] [GLOBAL] ===== Test run started | UI: https://adactinhotelapp.com/ | API: https://restful-booker.herokuapp.com | CI: true =====
 
 Running 20 tests using 2 workers
 
 [Login Suite] starting - 3 data sets loaded from JSON
-  ✓   2 [ui] › tests/ui/01_login.spec.js:30:5 › Login Module › TC_UI_01 - Login with valid user "haristester01" @smoke @ui @login (5.1s)
-  ✓   3 [ui] › tests/ui/01_login.spec.js:52:5 › Login Module › TC_UI_02 - Login rejected: expired / unregistered user @ui @login @negative (17.9s)
+  ✓   2 [ui] › tests/ui/01_login.spec.js:30:5 › Login Module › TC_UI_01 - Login with valid user "haristester01" @smoke @ui @login (3.2s)
+  ✓   3 [ui] › tests/ui/01_login.spec.js:52:5 › Login Module › TC_UI_02 - Login rejected: expired / unregistered user @ui @login @negative (2.3s)
 [Login Suite] finished
-  ✓   4 [ui] › tests/ui/01_login.spec.js:52:5 › Login Module › TC_UI_03 - Login rejected: valid username with wrong password @ui @login @negative (3.6s)
-  ✓   5 [ui] › tests/ui/03_searchHotel.spec.js:17:3 › Search Hotel Module › TC_UI_06 - Search without selecting Location @ui @negative (5.4s)
-  ✓   6 [ui] › tests/ui/03_searchHotel.spec.js:27:3 › Search Hotel Module › TC_UI_07 - Check-Out date before Check-In date @ui @negative (4.2s)
-  ✓   7 [ui] › tests/ui/03_searchHotel.spec.js:41:3 › Search Hotel Module › TC_UI_08 - Valid search returns matching hotels @ui @smoke (5.6s)
-  ✓   8 [ui] › tests/ui/04_bookHotel.spec.js:25:3 › Book Hotel Module › TC_UI_09 - Book Now with missing guest details @ui @negative (6.8s)
-  ✓   9 [ui] › tests/ui/04_bookHotel.spec.js:40:3 › Book Hotel Module › TC_UI_10 - Book Now with invalid credit card number @ui @negative (6.3s)
-  ✓  10 [ui] › tests/ui/04_bookHotel.spec.js:51:3 › Book Hotel Module › TC_UI_11 - End-to-end hotel booking generates an order number @ui @smoke @e2e (12.7s)
-  ✓  11 [ui] › tests/ui/05_session.spec.js:53:3 › Session Management › TC_UI_12 - Logout ends the session @ui @smoke @logout (4.9s)
-  ✓  12 [ui] › tests/ui/05_session.spec.js:75:3 › Session Management › TC_UI_13 - Protected page redirects to login when not logged in @ui @security @negative (660ms)
-  ✓  13 [api] › tests/api/01_bookingApi.spec.js:77:3 › Booking API - CRUD › TC_API_01 - POST /auth with valid credentials returns token @api @smoke (924ms)
-  ✓  14 [api] › tests/api/01_bookingApi.spec.js:89:3 › Booking API - CRUD › TC_API_02 - POST /auth with invalid credentials is rejected @api @negative (778ms)
-  ✓  15 [api] › tests/api/01_bookingApi.spec.js:103:3 › Booking API - CRUD › TC_API_03 - POST /booking creates a booking @api @smoke (761ms)
-  ✓   1 [ui] › tests/ui/02_navigation.spec.js:16:3 › Navigation & Alerts › TC_UI_04 - Top menu navigates to every page @ui @smoke @navigation (1.4m)
-  ✓  16 [api] › tests/api/01_bookingApi.spec.js:121:3 › Booking API - CRUD › TC_API_04 - GET /booking/:id and filter by name return the booking @api @smoke (983ms)
-  ✓  18 [api] › tests/api/01_bookingApi.spec.js:142:3 › Booking API - CRUD › TC_API_05 - PUT /booking/:id fully updates the booking @api (742ms)
-  ✓  19 [api] › tests/api/01_bookingApi.spec.js:156:3 › Booking API - CRUD › TC_API_06 - PATCH /booking/:id partially updates the booking @api (694ms)
-  ✓  20 [api] › tests/api/01_bookingApi.spec.js:174:3 › Booking API - CRUD › TC_API_07 - DELETE /booking/:id removes the booking @api @smoke (928ms)
-  ✓  17 [ui] › tests/ui/02_navigation.spec.js:30:3 › Navigation & Alerts › TC_UI_05 - Handle confirm popup on Booked Itinerary (dismiss) @ui @alert (38.9s)
-[2026-11-27T11:23:53.121Z] [GLOBAL] ===== Test run finished =====
+  ✓   4 [ui] › tests/ui/01_login.spec.js:52:5 › Login Module › TC_UI_03 - Login rejected: valid username with wrong password @ui @login @negative (2.2s)
+  ✓   5 [ui] › tests/ui/03_searchHotel.spec.js:17:3 › Search Hotel Module › TC_UI_06 - Search without selecting Location @ui @negative (3.4s)
+  ✓   6 [ui] › tests/ui/03_searchHotel.spec.js:27:3 › Search Hotel Module › TC_UI_07 - Check-Out date before Check-In date @ui @negative (3.3s)
+  ✓   7 [ui] › tests/ui/03_searchHotel.spec.js:41:3 › Search Hotel Module › TC_UI_08 - Valid search returns matching hotels @ui @smoke (4.6s)
+  ✓   8 [ui] › tests/ui/04_bookHotel.spec.js:25:3 › Book Hotel Module › TC_UI_09 - Book Now with missing guest details @ui @negative (4.7s)
+  ✓   9 [ui] › tests/ui/04_bookHotel.spec.js:40:3 › Book Hotel Module › TC_UI_10 - Book Now with invalid credit card number @ui @negative (5.7s)
+  ✓  10 [ui] › tests/ui/04_bookHotel.spec.js:51:3 › Book Hotel Module › TC_UI_11 - End-to-end hotel booking generates an order number @ui @smoke @e2e (11.3s)
+  ✓   1 [ui] › tests/ui/02_navigation.spec.js:16:3 › Navigation & Alerts › TC_UI_04 - Top menu navigates to every page @ui @smoke @navigation (42.9s)
+  ✓  11 [ui] › tests/ui/05_session.spec.js:53:3 › Session Management › TC_UI_12 - Logout ends the session @ui @smoke @logout (4.1s)
+  ✓  13 [ui] › tests/ui/05_session.spec.js:75:3 › Session Management › TC_UI_13 - Protected page redirects to login when not logged in @ui @security @negative (598ms)
+  ✓  14 [api] › tests/api/01_bookingApi.spec.js:77:3 › Booking API - CRUD › TC_API_01 - POST /auth with valid credentials returns token @api @smoke (996ms)
+  ✓  15 [api] › tests/api/01_bookingApi.spec.js:89:3 › Booking API - CRUD › TC_API_02 - POST /auth with invalid credentials is rejected @api @negative (1.0s)
+  ✓  16 [api] › tests/api/01_bookingApi.spec.js:103:3 › Booking API - CRUD › TC_API_03 - POST /booking creates a booking @api @smoke (1.0s)
+  ✓  17 [api] › tests/api/01_bookingApi.spec.js:121:3 › Booking API - CRUD › TC_API_04 - GET /booking/:id and filter by name return the booking @api @smoke (1.4s)
+  ✓  18 [api] › tests/api/01_bookingApi.spec.js:142:3 › Booking API - CRUD › TC_API_05 - PUT /booking/:id fully updates the booking @api (964ms)
+  ✓  19 [api] › tests/api/01_bookingApi.spec.js:156:3 › Booking API - CRUD › TC_API_06 - PATCH /booking/:id partially updates the booking @api (1.0s)
+  ✓  20 [api] › tests/api/01_bookingApi.spec.js:174:3 › Booking API - CRUD › TC_API_07 - DELETE /booking/:id removes the booking @api @smoke (1.3s)
+  ✓  12 [ui] › tests/ui/02_navigation.spec.js:30:3 › Navigation & Alerts › TC_UI_05 - Handle confirm popup on Booked Itinerary (dismiss) @ui @alert (41.4s)
+[2026-11-28T04:42:15.105Z] [GLOBAL] ===== Test run finished =====
 Allure results : ./allure-results   ->  npm run allure:generate && npm run allure:open
 Logs           : ./logs/execution.log
 Screenshots    : ./screenshots (failures + steps)
 
-  20 passed (2.2m)
+  20 passed (1.4m)

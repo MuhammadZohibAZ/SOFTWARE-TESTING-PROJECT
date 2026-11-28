@@ -21,6 +21,18 @@ UI and API test automation framework built with **Playwright + JavaScript**:
 
 ---
 
+## 0. Run EVERYTHING with one command
+
+```bash
+./run-all.sh          # all 13 steps: Part 01 -> Part 02 -> Part 03 -> hooks -> API -> full run -> Allure -> Docker -> Jenkins -> zip
+./run-all.sh demo     # same, but pauses before each step (good for the viva)
+./run-all.sh quick    # skips the per-manual demos and goes straight to the full run
+./run-all.sh 9 10     # only the chosen steps (see ./run-all.sh list)
+```
+At the end it prints a PASS/FAIL/SKIP summary. If Docker isn't running, steps 11 and 12 are skipped.
+
+---
+
 ## 1. Prerequisites
 
 | Tool | Version | Needed for |
@@ -109,6 +121,7 @@ FINAL PROJECT/
 ├── tests/ui/*.spec.js           13 UI test cases
 ├── tests/api/*.spec.js          7 API test cases
 ├── utilities/                   logger, screenshots, waits, alerts, schema validator, data reader
+├── run-all.sh                   ONE script that runs the whole project end-to-end
 ├── Dockerfile, .dockerignore    container definition
 ├── Jenkinsfile                  CI/CD pipeline
 ├── allurerc.mjs                 Allure report settings

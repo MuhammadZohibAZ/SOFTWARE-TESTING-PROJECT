@@ -3,6 +3,8 @@
 Copy and paste each block **in order** into Terminal. Lines starting with `#` are comments.
 These commands are for an **Intel Mac** (x86_64).
 
+> **Shortcut:** once Docker and GitHub are set up (Steps 1 and 4), `./run-all.sh` runs Steps 2, 3, 5, 6, 7 and 8 for you in one go. Use `./run-all.sh demo` to pause between steps.
+
 ---
 
 ## Step 0: Go to the project

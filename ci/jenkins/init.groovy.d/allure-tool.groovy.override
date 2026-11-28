@@ -1,0 +1,31 @@
+// Runs at Jenkins start-up: registers the Allure command line (installed
+// in the image at /opt/allure) as a Global Tool named "allure".
+// The file name ends in ".override" so Jenkins copies it over any older
+// version already in jenkins_home on every start.
+// Newer Allure plugins use the package org.allurereport.jenkins, older
+// ones ru.yandex.qatools.allure.jenkins - we try both.
+import jenkins.model.Jenkins
+
+def classNames = [
+    'org.allurereport.jenkins.tools.AllureCommandlineInstallation',
+    'ru.yandex.qatools.allure.jenkins.tools.AllureCommandlineInstallation',
+]
+
+def done = false
+for (name in classNames) {
+    try {
+        def cls = Jenkins.instance.pluginManager.uberClassLoader.loadClass(name)
+        def descriptor = Jenkins.instance.getDescriptor(cls)
+        def installation = cls.getConstructor(String, String, List).newInstance('allure', '/opt/allure', [])
+        def array = java.lang.reflect.Array.newInstance(cls, 1)
+        array[0] = installation
+        descriptor.setInstallations(array)
+        descriptor.save()
+        println "[init] Allure tool 'allure' -> /opt/allure configured (${name})"
+        done = true
+        break
+    } catch (Throwable e) {
+        println "[init] ${name} not usable: ${e.class.simpleName}"
+    }
+}
+if (!done) println '[init] WARNING: Allure tool could not be configured automatically'

@@ -396,7 +396,34 @@ docker run --rm --ipc=host adactin-playwright npx playwright test --project=api 
 
 ---
 
-## Part E: Numbers to remember
+## Part E: Run the whole project with one file
+
+`run-all.sh` (project root) runs every manual and part of the project in order:
+
+| Step | What it runs | Course link |
+|---|---|---|
+| 1–3 | Environment check, install, list the 20 tests | Part 01 setup |
+| 4 | One login test, headed, in Chromium | **Part 01** execution |
+| 5 | Login tests generated from JSON | **Part 02** data-driven |
+| 6 | Search + booking + E2E through page classes | **Part 03** POM |
+| 7 | Navigation, alert popup, session hooks | Hooks / utilities |
+| 8 | API CRUD tests | API automation |
+| 9 | All 20 tests together | Full regression |
+| 10 | Allure report | Reporting |
+| 11 | Docker build + run | CI/CD (Docker) |
+| 12 | Jenkins pipeline + screenshots | CI/CD (Jenkins) |
+| 13 | Submission zip | Deliverable |
+
+```bash
+./run-all.sh         # everything
+./run-all.sh demo    # pauses before each step (use this in the viva)
+./run-all.sh 5       # only Part 02
+./run-all.sh list    # show the steps
+```
+
+---
+
+## Part F: Numbers to remember
 - **20 tests** = 13 UI + 7 API, all passing in about 1–1.5 minutes
 - **7 page classes** + BasePage, and **1 API client**
 - **6 utilities**: logger, screenshot, wait, alert, schema validator, data reader

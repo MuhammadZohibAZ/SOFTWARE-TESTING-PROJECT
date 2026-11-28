@@ -583,6 +583,7 @@ In the browser the job is at http://localhost:8080/job/adactin-playwright/ (admi
 52. **How do you make tests stable on a slow public site?** Explicit waits for slow pages, longer navigation timeouts, retries on CI, web-first assertions, and no hard waits.
 53. **How do you run on another environment?** `BASE_URL=... API_BASE_URL=... npm test`, with no code change.
 54. **How do you debug a failing test?** Use `npx playwright test --debug` (Inspector), `--headed`, the trace viewer, the failure screenshot and video, and the execution log.
+55. **Did you ever see a flaky test?** Yes. In Jenkins build #4, TC_API_07 (DELETE) took **29.4 s** because the public Heroku API was slow. `expectFast` (limit 5000 ms from JSON) correctly failed it. With `retries: 1` on CI, the serial API chain re-ran and passed, so Playwright reported it as **1 flaky**. The response-time check works, and retries absorb temporary network slowness without hiding real bugs, because the flaky result stays visible in the report.
 
 ---
 
